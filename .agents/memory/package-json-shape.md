@@ -23,7 +23,7 @@ order inside `imports`, which can matter (below).
   "exports": { ".": "./dist/index.js" },
   "scripts": { "docs": "eslint-doc-generator" },
   "dependencies": {},
-  "devDependencies": { "vite-plus": "^1.1.0" },
+  "devDependencies": { "vite-plus": "1.1.0" },
   "engines": { "node": ">=22.18" },
   "eslint-doc-generator": {/* tool options that can only live here */},
 }
@@ -37,7 +37,8 @@ The `imports` key order can carry meaning: the import-structure plugin's
 - **Standard fields only.** `engines` has only `node` (never `engines.bun`).
   A tool-owned key (`eslint-doc-generator`) is allowed only because the tool
   reads nothing else and no other config file is allowed.
-- **No `packageManager`.** npm is detected from `package-lock.json`.
+- **No `packageManager`.** The package manager is detected from
+  `pnpm-lock.yaml`.
 - **No `peerDependencies`, ever** (user preference, 2026-10-14). If something
   is needed at runtime, it goes in `dependencies`.
 - **`dependencies`** = what runs or is type-referenced at runtime by consumers
@@ -48,5 +49,5 @@ The `imports` key order can carry meaning: the import-structure plugin's
   `typescript-6`, `@types/node`. ESLint is a devDependency only; plugins need
   nothing from it at runtime.
 
-Refresh the lockfile with `npm install` (or `npm install
---package-lock-only` for a version bump) and commit it with the change.
+Refresh the lockfile with `vp install` (or `vp install --lockfile-only`
+for a version bump) and commit it with the change.

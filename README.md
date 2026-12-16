@@ -30,7 +30,7 @@ function findArticle(id: string): Article | null {
 ## Install
 
 ```sh
-npm install --save-dev eslint-plugin-explicit-types
+vp add -D eslint-plugin-explicit-types
 ```
 
 Requires Node.js 22.18+.
@@ -42,7 +42,7 @@ ESLint 9+ flat config, with
 needs [jiti](https://github.com/unjs/jiti)):
 
 ```sh
-npm install --save-dev eslint typescript-eslint jiti eslint-plugin-explicit-types
+vp add -D eslint typescript-eslint jiti eslint-plugin-explicit-types
 ```
 
 ```ts

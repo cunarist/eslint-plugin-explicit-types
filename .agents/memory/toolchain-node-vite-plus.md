@@ -1,5 +1,5 @@
 ---
-description: Node.js 22.18+ with Vite+ (vp) and npm; only package.json, tsconfig.json, vite.config.ts plus a committed package-lock.json
+description: Node.js 22.18+ with Vite+ (vp) as the only tooling, package.json, tsconfig.json, vite.config.ts plus a committed pnpm-lock.yaml
 ---
 
 ## The stack
@@ -11,9 +11,9 @@ description: Node.js 22.18+ with Vite+ (vp) and npm; only package.json, tsconfig
   `vp` brings its own Node, the way uv brings its own Python.
 - **Toolchain:** Vite+ (`vite-plus` devDependency, command `vp`): Vite,
   Vitest, Oxlint, Oxfmt, type checking, tsdown.
-- **Package manager:** npm everywhere. `package-lock.json` is committed,
-  libraries included (user agreed 2026-10-14: `npm ci` needs it). There is no
-  `packageManager` field; Vite+ detects npm from the lockfile.
+- **Package manager:** Vite+ only, never npm directly. `pnpm-lock.yaml` is
+  committed, libraries included. There is no `packageManager` field, and
+  Vite+ detects the package manager from it.
 
 ## Config files
 
@@ -26,13 +26,13 @@ The target is a short `vite.config.ts`, around 30 lines (not strict).
 
 ## Commands
 
-| Command                  | Does                                                       |
-| ------------------------ | ---------------------------------------------------------- |
-| `vp check`               | format check, Oxlint (type-aware), and type check together |
-| `vp check --fix`         | the same, applying formatting and safe fixes               |
-| `vp test`                | Vitest; `vp test tests` runs only the top-level `tests/`   |
-| `vp pack`                | tsdown library build into `dist/` (packages)               |
-| `npm ci` / `npm install` | install; never another package manager                     |
+| Command          | Does                                                       |
+| ---------------- | ---------------------------------------------------------- |
+| `vp check`       | format check, Oxlint (type-aware), and type check together |
+| `vp check --fix` | the same, applying formatting and safe fixes               |
+| `vp test`        | Vitest; `vp test tests` runs only the top-level `tests/`   |
+| `vp pack`        | tsdown library build into `dist/` (packages)               |
+| `vp install`     | install; never another package manager                     |
 
 `vp check`, `vp test`, and `vp pack` must all pass
 before any push. CI installs the toolchain with `voidzero-dev/setup-vp`.
