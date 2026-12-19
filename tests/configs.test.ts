@@ -5,16 +5,14 @@ import plugin from "#plugin";
 const NAMESPACE = "explicit-types";
 
 /**
- * Every published rule: the 15 original rules, plus
- * `single-capital-type-params` and `no-satisfies`, the rules added since. A
- * repo-only rule goes in `scripts/project-lint.ts`, never in the published
- * plugin.
+ * Every published rule. Repo-only rules go in `scripts/project-lint.ts`.
  */
 const PUBLISHED_RULES: string[] = [
   "no-conditional-types",
   "no-enum",
   "no-index-signatures",
   "no-inline-object-types",
+  "no-inline-string-literal-types",
   "no-keyof",
   "no-mapped-types",
   "no-optional-null",
@@ -31,14 +29,13 @@ const PUBLISHED_RULES: string[] = [
 ];
 
 describe("plugin.rules", () => {
-  it("holds exactly the 17 published rules", () => {
+  it("holds exactly the published rules", () => {
     expect(Object.keys(plugin.rules ?? {}).toSorted()).toEqual(PUBLISHED_RULES);
   });
 });
 
 describe("plugin.configs.all", () => {
   it("turns on every rule in the plugin", () => {
-    expect(Object.keys(plugin.configs.all.rules ?? {})).toHaveLength(17);
     const ruleIds = Object.keys(plugin.rules ?? {}).map((id) => `${NAMESPACE}/${id}`);
     expect(Object.keys(plugin.configs.all.rules ?? {}).toSorted()).toEqual(ruleIds.toSorted());
   });
@@ -49,5 +46,14 @@ describe("plugin.configs.all", () => {
       ...plugin.configs.naming.rules,
       ...plugin.configs.absence.rules,
     });
+  });
+});
+
+describe("plugin.configs.concrete", () => {
+  it("disallows quoted string literals in annotations", () => {
+    expect(plugin.configs.concrete.rules).toHaveProperty(
+      [`${NAMESPACE}/no-inline-string-literal-types`],
+      "error",
+    );
   });
 });

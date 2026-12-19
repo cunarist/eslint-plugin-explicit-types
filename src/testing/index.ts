@@ -130,10 +130,11 @@ export function testRule(name: string, rule: ExplicitRule, cases: RuleCases): vo
   });
 }
 
+type EslintErrors = EslintRuleTester.InvalidTestCase["errors"];
+type OxlintErrors = OxlintRuleTester.InvalidTestCase["errors"];
+
 /** ESLint's expected errors, with columns shifted to Oxlint's 0-based count. */
-function oxlintErrors(
-  errors: EslintRuleTester.InvalidTestCase["errors"],
-): OxlintRuleTester.InvalidTestCase["errors"] {
+function oxlintErrors(errors: EslintErrors): OxlintErrors {
   if (typeof errors === "number") {
     return errors;
   }

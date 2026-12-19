@@ -31,6 +31,7 @@ const CONCRETE: string[] = [
   "no-mapped-types",
   "no-index-signatures",
   "no-inline-object-types",
+  "no-inline-string-literal-types",
   "no-conditional-types",
   "require-return-type",
   "no-type-assertion",
@@ -69,10 +70,13 @@ interface ExplicitTypesConfigs {
   all: ConfigObject;
 }
 
+type PluginMeta = Plugin["meta"];
+type PluginRules = Plugin["rules"];
+
 /** The plugin, with its configs known by name. */
 interface ExplicitTypesPlugin {
-  meta?: Plugin["meta"];
-  rules?: Plugin["rules"];
+  meta?: PluginMeta;
+  rules?: PluginRules;
   configs: ExplicitTypesConfigs;
 }
 
@@ -83,7 +87,7 @@ const basePlugin: Plugin = {
     // only `.ts` imports. A release bumps both; `tests/package-meta.test.ts`
     // fails if they drift apart.
     name: "eslint-plugin-explicit-types",
-    version: "0.7.3",
+    version: "0.8.0",
     namespace: NAMESPACE,
   },
   rules: Object.fromEntries(rules),
