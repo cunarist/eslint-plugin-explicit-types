@@ -24,7 +24,7 @@ annotation. This rule concerns quoted string literals in annotations only.
 Examples of **incorrect** code for this rule:
 
 ```ts
-declare const status: "READY";
+declare const status: "READY" | "PREPARING";
 declare const selection: OtherStatus | "READY";
 declare const result: Promise<"READY">;
 declare const mode: Settings["MODE"];
@@ -33,7 +33,7 @@ declare const mode: Settings["MODE"];
 Examples of **correct** code for this rule:
 
 ```ts
-type Status = "READY";
+type Status = "READY" | "PREPARING";
 type Mode = Settings["MODE"];
 
 declare const status: Status;
