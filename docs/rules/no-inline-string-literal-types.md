@@ -27,14 +27,14 @@ Examples of **incorrect** code for this rule:
 declare const status: "READY" | "PREPARING";
 declare const selection: OtherStatus | "READY";
 declare const result: Promise<"READY">;
-declare const mode: Settings["MODE"];
+declare const mode: Settings["mode"];
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
 type Status = "READY" | "PREPARING";
-type Mode = Settings["MODE"];
+type Mode = Settings["mode"];
 
 declare const status: Status;
 declare const selection: OtherStatus | Status;
