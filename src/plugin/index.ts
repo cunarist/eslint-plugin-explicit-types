@@ -31,6 +31,7 @@ const CONCRETE: string[] = [
   "no-mapped-types",
   "no-index-signatures",
   "no-inline-object-types",
+  "no-inline-string-literal-types",
   "no-conditional-types",
   "require-return-type",
   "no-type-assertion",
@@ -69,10 +70,13 @@ interface ExplicitTypesConfigs {
   all: ConfigObject;
 }
 
+type PluginMeta = Plugin["meta"];
+type PluginRules = Plugin["rules"];
+
 /** The plugin, with its configs known by name. */
 interface ExplicitTypesPlugin {
-  meta?: Plugin["meta"];
-  rules?: Plugin["rules"];
+  meta?: PluginMeta;
+  rules?: PluginRules;
   configs: ExplicitTypesConfigs;
 }
 

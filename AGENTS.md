@@ -9,7 +9,7 @@ and follow it before reasoning or responding.
 
 - **eslint-plugin-explicit-types**: TypeScript style rules that keep
   types written out rather than derived. One ESLint plugin that also runs under
-  Oxlint. Namespace `explicit-types`, 17 rules in three presets
+  Oxlint. Namespace `explicit-types`, 18 rules in three presets
   (`concrete`, `naming`, `absence`).
 - The package's only export is the default one, the plugin. Configs live at
   `plugin.configs`: `concrete`, `naming`, `absence`, and `all` (every rule,
@@ -17,9 +17,8 @@ and follow it before reasoning or responding.
 - Runs on Node.js 22.18+; Bun is not a supported target. Built with Vite+ (`vp`):
   Oxlint, Oxfmt, type checking, Vitest, tsdown.
 - Ported from the Deno plugin `jsr:@cunarist/deno-lint-plugin-explicit-types`.
-  The published plugin holds exactly its 15 rules plus
-  `single-capital-type-params` and `no-satisfies`, added after the port at the
-  user's request.
+  The published plugin holds its 15 rules plus the rules approved after the
+  port.
   `tests/configs.test.ts` pins the list; any other addition needs the user.
 
 ## Rules

@@ -10,6 +10,7 @@ import { noConditionalTypesRule } from "./no-conditional-types.ts";
 import { noEnumRule } from "./no-enum.ts";
 import { noIndexSignaturesRule } from "./no-index-signatures.ts";
 import { noInlineObjectTypesRule } from "./no-inline-object-types.ts";
+import { noInlineStringLiteralTypesRule } from "./no-inline-string-literal-types.ts";
 import { noKeyofRule } from "./no-keyof.ts";
 import { noMappedTypesRule } from "./no-mapped-types.ts";
 import { noOptionalNullRule } from "./no-optional-null.ts";
@@ -36,6 +37,7 @@ export const rules = new Map<string, ExplicitRule>([
   ["no-enum", noEnumRule],
   ["no-index-signatures", noIndexSignaturesRule],
   ["no-inline-object-types", noInlineObjectTypesRule],
+  ["no-inline-string-literal-types", noInlineStringLiteralTypesRule],
   ["no-keyof", noKeyofRule],
   ["no-mapped-types", noMappedTypesRule],
   ["no-optional-null", noOptionalNullRule],
