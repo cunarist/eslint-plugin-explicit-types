@@ -20,7 +20,6 @@ import {
   noDuplicateInterfacesRule,
   noDuplicateTypesRule,
   noModifierPrivateRule,
-  noUselessTypeRule,
 } from "./project-lint-hugoalh-types.ts";
 import {
   noDuplicateTypeofsRule,
@@ -56,7 +55,6 @@ const rules: DummyRuleMap = {
   "project/no-nan": "error",
   "project/no-unsafe-number": "error",
   "project/no-useless-continue": "error",
-  "project/no-useless-type": "error",
 
   // Option tweaks. First, camelCase names: no `_` inside the name once
   // leading and trailing ones are trimmed, unless it has no lowercase ASCII
@@ -144,6 +142,9 @@ const rules: DummyRuleMap = {
   // cases.
   "default-case": "off",
 
+  // Off, duplicate of import-structure/no-duplicate-import-source used across our repos.
+  "eslint/no-duplicate-imports": "off",
+
   // Off, too much churn for what it buys.
   "no-magic-numbers": "off",
   "sort-keys": "off",
@@ -206,7 +207,6 @@ const plugin = {
     "no-nan": noNanRule,
     "no-unsafe-number": noUnsafeNumberRule,
     "no-useless-continue": noUselessContinueRule,
-    "no-useless-type": noUselessTypeRule,
   },
   configs: { project: { rules } },
 };
