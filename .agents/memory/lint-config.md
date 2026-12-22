@@ -47,8 +47,7 @@ rule; it only wires these pieces together.
 - **Project rules:** `project/no-disable-comments`, `project/prefer-ascii`,
   `project/no-asset-imports`, and the hugoalh ports `no-duplicate-typeofs`,
   `no-empty-yield`, `no-nan`, `no-unsafe-number`, `no-useless-continue`,
-  `no-duplicate-interfaces`, `no-duplicate-types`, `no-useless-type`, and
-  `no-modifier-private`. hugoalh's `no-duplicate-awaits`/`-voids` are covered
+  `no-duplicate-interfaces`, `no-duplicate-types`, and `no-modifier-private`. hugoalh's `no-duplicate-awaits`/`-voids` are covered
   by `unicorn/no-unnecessary-await` and
   `typescript/no-meaningless-void-operator`, and `no-enum` by the published
   `explicit-types/no-enum`.
