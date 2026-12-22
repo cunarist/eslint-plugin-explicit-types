@@ -91,6 +91,8 @@ const rules: DummyRuleMap = {
   "typescript/explicit-member-accessibility": "off",
   // Collides with mutable private state the code writes on purpose.
   "typescript/prefer-readonly": "off",
+  // Off, methods passed as callbacks, such as DOM and Lit handlers, stay plain methods instead of arrow fields.
+  "typescript/unbound-method": "off",
   // Collides with explicit-types' no-index-signatures and no-utility-types.
   "typescript/consistent-indexed-object-style": "off",
   // Collides with explicit-types' written-out annotations.
