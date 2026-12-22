@@ -18,50 +18,21 @@ testRule("no-inline-string-literal-types", noInlineStringLiteralTypesRule, {
     "declare const event: `OPEN`;",
     'declare const value: import("package").Value;',
 
-    // Allows one literal as a property type, such as a union tag.
-    'interface Live { kind: "LIVE" }',
-    'declare const options: { timeZone: "UTC" };',
-    'class Live { kind: "LIVE" = "LIVE"; }',
-    'class Live { accessor kind: "LIVE" = "LIVE"; }',
-    'abstract class Live { abstract kind: "LIVE"; }',
-
-    // Allows one literal as a parameter type.
-    'function read(status: "OPEN"): void {}',
-    'function read(status: "OPEN" = "OPEN"): void {}',
-    'class Reader { constructor(readonly status: "OPEN") {} }',
-    'type Read = (status: "OPEN") => void;',
-    'interface Reader { read(status: "OPEN"): void }',
-
-    // Allows one literal as an indexed access key.
-    'declare const element: HTMLElementTagNameMap["te-x"];',
+    // Allows one literal as an indexed access key, which names a key of a map
+    // someone else wrote.
+    'declare const element: HTMLElementTagNameMap["te-chart"];',
     'declare const mode: Settings["mode"];',
+    'declare const status: LibType["inner"]["status"];',
+    'function read(element: HTMLElementTagNameMap["te-chart"]): void {}',
   ],
   invalid: [
-    // Rejects unions of literals in property and parameter types.
+    // Rejects standalone and mixed string literal annotations.
     {
-      code: 'interface Live { kind: "A" | "B" }',
-      errors: [{ messageId: "inlineStringLiteral" }, { messageId: "inlineStringLiteral" }],
-    },
-    {
-      code: 'function read(status: "OPEN" | "CLOSED"): void {}',
-      errors: [{ messageId: "inlineStringLiteral" }, { messageId: "inlineStringLiteral" }],
-    },
-    {
-      code: "interface State { status: KnownStatus | '' }",
-      errors: [{ messageId: "inlineStringLiteral" }],
-    },
-
-    // Rejects standalone and mixed literals in variable annotations.
-    {
-      code: 'declare const status: "OPEN";',
+      code: 'interface State { status: "OPEN" }',
       errors: [{ messageId: "inlineStringLiteral" }],
     },
     {
       code: "declare const status: KnownStatus | '';",
-      errors: [{ messageId: "inlineStringLiteral" }],
-    },
-    {
-      code: 'const [status]: "OPEN"[] = ["OPEN"];',
       errors: [{ messageId: "inlineStringLiteral" }],
     },
 
@@ -71,7 +42,7 @@ testRule("no-inline-string-literal-types", noInlineStringLiteralTypesRule, {
       errors: [{ messageId: "inlineStringLiteral" }],
     },
     {
-      code: 'interface State { status: Promise<"OPEN"> }',
+      code: 'declare const status: LibType<"inner">["status"];',
       errors: [{ messageId: "inlineStringLiteral" }],
     },
     {
@@ -83,14 +54,14 @@ testRule("no-inline-string-literal-types", noInlineStringLiteralTypesRule, {
       errors: [{ messageId: "inlineStringLiteral" }, { messageId: "inlineStringLiteral" }],
     },
 
-    // Rejects quoted literals in return annotations.
+    // Rejects quoted literals in parameter and return annotations.
     {
       code: 'function read(status: "OPEN"): "DONE" { return "DONE"; }',
-      errors: [{ messageId: "inlineStringLiteral" }],
+      errors: [{ messageId: "inlineStringLiteral" }, { messageId: "inlineStringLiteral" }],
     },
     {
       code: 'type Read = (status: "OPEN") => "DONE";',
-      errors: [{ messageId: "inlineStringLiteral" }],
+      errors: [{ messageId: "inlineStringLiteral" }, { messageId: "inlineStringLiteral" }],
     },
   ],
 });

@@ -114,7 +114,7 @@ Each config turns its rules on as `"error"`. Mix them freely.
 | [pascal-case-types](docs/rules/pascal-case-types.md)                           | Enforce PascalCase names for classes, interfaces, type aliases, and enums | 🔤 | 🔧 | 💡 |
 | [require-return-type](docs/rules/require-return-type.md)                       | Require explicit return types on named functions                          | 🧱 | 🔧 |    |
 | [single-capital-type-params](docs/rules/single-capital-type-params.md)         | Require type parameters to be named with a single capital letter          | 🔤 |    | 💡 |
-| [upper-snake-string-unions](docs/rules/upper-snake-string-unions.md)           | Enforce UPPER_SNAKE_CASE for string literal union members                 | 🔤 |    | 💡 |
+| [upper-snake-string-unions](docs/rules/upper-snake-string-unions.md)           | Enforce UPPER_SNAKE_CASE for string literal types, in unions or alone     | 🔤 |    | 💡 |
 
 <!-- end auto-generated rules list -->
 <!-- prettier-ignore-end -->

@@ -1,6 +1,6 @@
 # explicit-types/upper-snake-string-unions
 
-📝 Enforce UPPER_SNAKE_CASE for string literal union members.
+📝 Enforce UPPER_SNAKE_CASE for string literal types, in unions or alone.
 
 💼 This rule is enabled in the 🔤 `naming` [config](https://github.com/cunarist/eslint-plugin-explicit-types#configs-and-rules).
 
@@ -10,8 +10,8 @@
 
 ## Rule Details
 
-Every string literal member of a union must match
-`/^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$/`.
+Every string literal type must match `/^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$/`,
+whether it is a member of a union or stands alone.
 
 A string union is an enumeration written in the type system, and its members are
 protocol tokens: they get compared, switched on, and stored. Written as
@@ -28,32 +28,58 @@ This rule is the other half of [`no-enum`](no-enum.md). That rule removes the
 `enum` construct; this one governs the string union that replaces it, so the
 replacement keeps the constant-like naming an enum member had.
 
-- The rule checks union types. A single literal alias such as
-  `type Mode = "fast";` is outside its scope.
+- Single literals are checked too, in a type alias (`type LiveKind = "LIVE"`),
+  a property or parameter annotation, a return type, a generic argument, or a
+  conditional type. A discriminant tag such as `kind: "LIVE"` is one value of an
+  enumeration split across variants, so it is the same protocol token as a
+  union member and gets the same casing.
+- One literal as the whole index of an indexed access type is not checked, as
+  in `HTMLElementTagNameMap["te-chart"]`. It names a key of a map someone else
+  wrote. The module name of an import type, `import("some-package")`, is not
+  checked either, and neither are import or export specifiers and module names,
+  which are not literal types.
 - Non-string union members are ignored: numeric literals, `null`, booleans, type
   references, and object types pass through untouched, so
   `type Id = "USER_ID" | number;` is clean.
 - A mixed union reports once per offending string member, not once per
-  declaration.
+  declaration. The suggested rewrite is left out when another member of the
+  same union already has that spelling.
 - Digits are allowed inside a segment — `HTTP2` and `LEVEL_3` pass — but a
   segment may not be empty, so a leading, trailing, or doubled underscore fires.
-- The rule also checks unions in annotations. To require named aliases for
-  those unions, enable [`no-inline-string-literal-types`](no-inline-string-literal-types.md).
+- The rule also checks literals in annotations. To require named aliases for
+  those literals, enable [`no-inline-string-literal-types`](no-inline-string-literal-types.md).
 
 Examples of **incorrect** code for this rule:
 
 ```ts
 type Status = "pending" | "in progress" | "Done";
+type LiveKind = "live";
+
+interface Ended {
+  kind: "ended";
+}
+
+function open(mode: "readOnly"): void {}
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
 type Status = "PENDING" | "IN_PROGRESS" | "DONE";
+type LiveKind = "LIVE";
+
+interface Ended {
+  kind: "ENDED";
+}
+
+function open(mode: "READ_ONLY"): void {}
+
+// A key of a map someone else wrote is not a token of yours.
+declare const element: HTMLElementTagNameMap["te-chart"];
 ```
 
 ## When Not To Use It
 
-If a union alias lists string values fixed by something outside your code — an
+If a literal type holds string values fixed by something outside your code — an
 external API or format whose tokens are not UPPER_SNAKE_CASE — this rule will
-report them. Turn it off where the union's members are not yours to name.
+report them. Turn it off where those values are not yours to name.
