@@ -14,6 +14,10 @@ annotation. This rule concerns quoted string literals in annotations only.
 
 - The rule reports quoted string literals at any depth in an annotation,
   including literals in unions, generic arguments, and indexed access types.
+- One literal as the whole index of an indexed access type is allowed, as in
+  `HTMLElementTagNameMap["te-chart"]`. That key names a member of a map someone
+  else wrote, not a value set of your own. A union of keys such as
+  `Settings["mode" | "theme"]` is still reported.
 - Named aliases can define quoted literal types and use quoted indexed access
   keys.
 - Function types nested inside aliases still have parameter and return
@@ -27,19 +31,21 @@ Examples of **incorrect** code for this rule:
 declare const status: "READY" | "PREPARING";
 declare const selection: OtherStatus | "READY";
 declare const result: Promise<"READY">;
-declare const mode: Settings["mode"];
+declare const setting: Settings["mode" | "theme"];
 ```
 
 Examples of **correct** code for this rule:
 
 ```ts
 type Status = "READY" | "PREPARING";
-type Mode = Settings["mode"];
 
 declare const status: Status;
 declare const selection: OtherStatus | Status;
 declare const result: Promise<Status>;
-declare const mode: Mode;
+
+// One key of a map someone else wrote stays inline.
+declare const mode: Settings["mode"];
+declare const element: HTMLElementTagNameMap["te-chart"];
 ```
 
 ## When Not To Use It

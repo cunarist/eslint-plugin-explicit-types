@@ -17,6 +17,13 @@ testRule("no-inline-string-literal-types", noInlineStringLiteralTypesRule, {
     "declare const event: `on${string}`;",
     "declare const event: `OPEN`;",
     'declare const value: import("package").Value;',
+
+    // Allows one literal as an indexed access key, which names a key of a map
+    // someone else wrote.
+    'declare const element: HTMLElementTagNameMap["te-chart"];',
+    'declare const mode: Settings["mode"];',
+    'declare const status: LibType["inner"]["status"];',
+    'function read(element: HTMLElementTagNameMap["te-chart"]): void {}',
   ],
   invalid: [
     // Rejects standalone and mixed string literal annotations.
@@ -35,11 +42,15 @@ testRule("no-inline-string-literal-types", noInlineStringLiteralTypesRule, {
       errors: [{ messageId: "inlineStringLiteral" }],
     },
     {
-      code: 'declare const status: LibType["inner"];',
+      code: 'declare const status: LibType<"inner">["status"];',
       errors: [{ messageId: "inlineStringLiteral" }],
     },
     {
       code: 'declare const status: LibType["one" | "two"];',
+      errors: [{ messageId: "inlineStringLiteral" }, { messageId: "inlineStringLiteral" }],
+    },
+    {
+      code: 'declare const status: LibType["inner"]["one" | "two"];',
       errors: [{ messageId: "inlineStringLiteral" }, { messageId: "inlineStringLiteral" }],
     },
 

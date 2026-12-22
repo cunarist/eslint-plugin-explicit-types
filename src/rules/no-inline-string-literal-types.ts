@@ -14,6 +14,16 @@ function isInAnnotation(node: TSESTree.TSLiteralType): boolean {
   return false;
 }
 
+/**
+ * Whether the literal is the whole index of an indexed access type, as in
+ * `HTMLElementTagNameMap["te-chart"]`. That key names a member of a map
+ * someone else wrote, so it has no alias of its own to move into.
+ */
+function isIndexKey(node: TSESTree.TSLiteralType): boolean {
+  const parent: TSESTree.Node = node.parent;
+  return parent.type === "TSIndexedAccessType" && parent.indexType === node;
+}
+
 export const noInlineStringLiteralTypesRule: ExplicitRule = {
   meta: {
     type: "suggestion",
@@ -29,7 +39,7 @@ export const noInlineStringLiteralTypesRule: ExplicitRule = {
   create(context) {
     return {
       TSLiteralType(node: TSESTree.TSLiteralType): void {
-        if (literalString(node.literal) !== null && isInAnnotation(node)) {
+        if (literalString(node.literal) !== null && isInAnnotation(node) && !isIndexKey(node)) {
           context.report({ node, messageId: "inlineStringLiteral" });
         }
       },

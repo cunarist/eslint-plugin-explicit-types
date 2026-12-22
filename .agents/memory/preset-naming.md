@@ -6,7 +6,7 @@ description: naming preset: PascalCase types, single capital type params, UPPER_
 | ---------------------------- | --- | ----------------------------------------------------------- |
 | `pascal-case-types`          | mem | Class, interface, type alias, and enum names are PascalCase |
 | `single-capital-type-params` | new | Type parameters are one capital letter, `T`, `K`, `V`       |
-| `upper-snake-string-unions`  | mem | String literals in any union type are UPPER_SNAKE_CASE      |
+| `upper-snake-string-unions`  | mem | Every string literal type is UPPER_SNAKE_CASE               |
 | `no-upper-snake-object-keys` | new | No UPPER_SNAKE_CASE object keys or type members             |
 | `no-enum`                    | new | No `enum` — use an UPPER_SNAKE_CASE string union            |
 
@@ -37,7 +37,10 @@ carries the 15 rules of the Deno plugin plus `single-capital-type-params`.
 `upper-snake-string-unions` visits `TSUnionType` rather than
 `TSTypeAliasDeclaration`, so a union written inline on an interface member
 (`type: "Directory" | "File"`) is held to the same casing as an aliased one.
-Checking only aliases left that entire shape unguarded.
+Checking only aliases left that entire shape unguarded. Since 0.9.0 it visits
+every `TSLiteralType`, so a lone literal such as a discriminant tag
+(`kind: "LIVE"`) is checked too (user decision, 2026-12-23). The whole index of
+an indexed access type and an import type's module name stay exempt.
 
 `single-capital-type-params` (user request, after the port) checks every
 `TSTypeParameterDeclaration`'s params; `infer` and mapped keys are left to
