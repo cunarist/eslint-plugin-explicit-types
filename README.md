@@ -106,6 +106,7 @@ Each config turns its rules on as `"error"`. Mix them freely.
 | [no-mapped-types](docs/rules/no-mapped-types.md)                               | Disallow mapped types                                                     | 🧱 |    | 💡 |
 | [no-optional-null](docs/rules/no-optional-null.md)                             | Disallow combining an optional `?` with `\| null`                         | 🫙 |    | 💡 |
 | [no-satisfies](docs/rules/no-satisfies.md)                                     | Disallow the `satisfies` operator                                         | 🧱 |    |    |
+| [no-tuple-types](docs/rules/no-tuple-types.md)                                 | Disallow tuple types, whose fields have no names                          | 🧱 |    |    |
 | [no-type-assertion](docs/rules/no-type-assertion.md)                           | Disallow type assertions other than `as const`                            | 🧱 |    |    |
 | [no-typeof-type](docs/rules/no-typeof-type.md)                                 | Disallow `typeof` in type positions                                       | 🧱 |    |    |
 | [no-undefined-type](docs/rules/no-undefined-type.md)                           | Disallow the `undefined` keyword in type positions                        | 🫙 | 🔧 | 💡 |

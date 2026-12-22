@@ -17,6 +17,7 @@ const PUBLISHED_RULES: string[] = [
   "no-mapped-types",
   "no-optional-null",
   "no-satisfies",
+  "no-tuple-types",
   "no-type-assertion",
   "no-typeof-type",
   "no-undefined-type",

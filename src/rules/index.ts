@@ -16,6 +16,7 @@ import { noMappedTypesRule } from "./no-mapped-types.ts";
 import { noOptionalNullRule } from "./no-optional-null.ts";
 import { noSatisfiesRule } from "./no-satisfies.ts";
 import { noTypeAssertionRule } from "./no-type-assertion.ts";
+import { noTupleTypesRule } from "./no-tuple-types.ts";
 import { noTypeofTypeRule } from "./no-typeof-type.ts";
 import { noUndefinedTypeRule } from "./no-undefined-type.ts";
 import { noUpperSnakeObjectKeysRule } from "./no-upper-snake-object-keys.ts";
@@ -43,6 +44,7 @@ export const rules = new Map<string, ExplicitRule>([
   ["no-optional-null", noOptionalNullRule],
   ["no-satisfies", noSatisfiesRule],
   ["no-type-assertion", noTypeAssertionRule],
+  ["no-tuple-types", noTupleTypesRule],
   ["no-typeof-type", noTypeofTypeRule],
   ["no-undefined-type", noUndefinedTypeRule],
   ["no-upper-snake-object-keys", noUpperSnakeObjectKeysRule],

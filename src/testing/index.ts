@@ -201,14 +201,16 @@ function oxlintMessage(error: EslintRuleTester.TestCaseError): OxlintRuleTester.
  * Placeholder data as Oxlint types it. ESLint types it `any`; every
  * placeholder in this package is a string, so anything else is a test bug.
  */
-function stringEntries(data: unknown): [string, string][] {
+function stringEntries(data: unknown): Map<string, string> {
   if (typeof data !== "object" || data === null) {
     throw new Error("data is not an object");
   }
-  return Object.entries(data).map(([key, value]) => {
+  const entries = new Map<string, string>();
+  for (const [key, value] of Object.entries(data)) {
     if (typeof value !== "string") {
       throw new TypeError(`placeholder ${key} is not a string`);
     }
-    return [key, value];
-  });
+    entries.set(key, value);
+  }
+  return entries;
 }

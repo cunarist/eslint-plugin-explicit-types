@@ -9,7 +9,7 @@ and follow it before reasoning or responding.
 
 - **eslint-plugin-explicit-types**: TypeScript style rules that keep
   types written out rather than derived. One ESLint plugin that also runs under
-  Oxlint. Namespace `explicit-types`, 18 rules in three presets
+  Oxlint. Namespace `explicit-types`, 19 rules in three presets
   (`concrete`, `naming`, `absence`).
 - The package's only export is the default one, the plugin. Configs live at
   `plugin.configs`: `concrete`, `naming`, `absence`, and `all` (every rule,

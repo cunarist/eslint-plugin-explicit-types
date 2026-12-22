@@ -49,11 +49,17 @@ export interface ExplicitSourceCode extends TextSourceCode {
 export interface ExplicitRuleTypes {
   LangOptions: LanguageOptions;
   Code: ExplicitSourceCode;
-  RuleOptions: [];
+  RuleOptions: unknown[];
   Visitor: RuleVisitor;
   Node: TSESTree.Node;
   MessageIds: string;
   ExtRuleDocs: unknown;
+}
+
+/** A source span as start and end offsets, named so neither is mistaken for the other. */
+export interface TextSpan {
+  start: number;
+  end: number;
 }
 
 /** A rule in this package, in ESLint's standard `create` form. */
