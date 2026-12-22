@@ -1,7 +1,7 @@
 import type { RuleTextEdit, RuleTextEditor, ViolationReport } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/types";
 
-import { docsUrl, type ExplicitRule } from "#helpers";
+import { docsUrl, type ExplicitRule, type TextSpan } from "#helpers";
 
 /** Where a `T | undefined` annotation sits, and so how `?` can replace it. */
 type Placement =
@@ -39,20 +39,20 @@ function unionMemberRange(
   text: string,
   union: TSESTree.TSUnionType,
   member: TSESTree.Node,
-): [number, number] | null {
+): TextSpan | null {
   const [start, end] = member.range;
   if (union.types[0] === member) {
     const bar = skipSpaceForward(text, end);
     if (text.charAt(bar) !== "|") {
       return null;
     }
-    return [start, skipSpaceForward(text, bar + 1)];
+    return { start, end: skipSpaceForward(text, bar + 1) };
   }
   const bar = skipSpaceBackward(text, start) - 1;
   if (text.charAt(bar) !== "|") {
     return null;
   }
-  return [skipSpaceBackward(text, bar), end];
+  return { start: skipSpaceBackward(text, bar), end };
 }
 
 /** The offset of the `:` opening a type annotation, or `null` if not found. */
@@ -156,9 +156,10 @@ function hasOtherAbsence(union: TSESTree.TSUnionType, node: TSESTree.TSUndefined
 function redundantReport(
   node: TSESTree.TSUndefinedKeyword,
   annotation: TSESTree.TSTypeAnnotation,
-  removal: [number, number],
+  removal: TextSpan,
 ): UndefinedReport {
-  const drop = (fixer: RuleTextEditor): RuleTextEdit => fixer.removeRange(removal);
+  const drop = (fixer: RuleTextEditor): RuleTextEdit =>
+    fixer.removeRange([removal.start, removal.end]);
   // On a parameter `a?: T` and `a?: T | undefined` are one type. On a
   // property, parameter properties included, they differ under
   // `exactOptionalPropertyTypes`.
@@ -177,7 +178,7 @@ function redundantReport(
 function markableReport(
   node: TSESTree.TSUndefinedKeyword,
   colon: number,
-  removal: [number, number],
+  removal: TextSpan,
 ): UndefinedReport {
   return {
     node,
@@ -187,7 +188,7 @@ function markableReport(
         messageId: "markOptional",
         fix: (fixer: RuleTextEditor): RuleTextEdit[] => [
           fixer.insertTextBeforeRange([colon, colon], "?"),
-          fixer.removeRange(removal),
+          fixer.removeRange([removal.start, removal.end]),
         ],
       },
     ],

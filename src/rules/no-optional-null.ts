@@ -1,7 +1,7 @@
 import type { RuleTextEdit, RuleTextEditor, SuggestedEdit } from "@eslint/core";
 import type { TSESTree } from "@typescript-eslint/types";
 
-import { docsUrl, type ExplicitRule, keyText } from "#helpers";
+import { docsUrl, type ExplicitRule, keyText, type TextSpan } from "#helpers";
 
 /** The `?`-marked binding a type annotation belongs to, if it is one. */
 function optionalBinding(annotation: TSESTree.TSTypeAnnotation): TSESTree.Node | null {
@@ -41,7 +41,7 @@ function skipSpaceBackward(text: string, index: number): number {
  * when anything but whitespace sits in between, such as a comment or a
  * parenthesis, which a suggestion should not touch.
  */
-function nullMemberRange(text: string, node: TSESTree.TSNullKeyword): [number, number] | null {
+function nullMemberRange(text: string, node: TSESTree.TSNullKeyword): TextSpan | null {
   const union = node.parent;
   if (union.type !== "TSUnionType") {
     return null;
@@ -49,10 +49,10 @@ function nullMemberRange(text: string, node: TSESTree.TSNullKeyword): [number, n
   const [start, end] = node.range;
   if (union.types[0] === node) {
     const bar = skipSpaceForward(text, end);
-    return text.charAt(bar) === "|" ? [start, skipSpaceForward(text, bar + 1)] : null;
+    return text.charAt(bar) === "|" ? { start, end: skipSpaceForward(text, bar + 1) } : null;
   }
   const bar = skipSpaceBackward(text, start) - 1;
-  return text.charAt(bar) === "|" ? [skipSpaceBackward(text, bar), end] : null;
+  return text.charAt(bar) === "|" ? { start: skipSpaceBackward(text, bar), end } : null;
 }
 
 /**
@@ -90,7 +90,7 @@ function suggestions(
   if (removal !== null) {
     suggest.push({
       messageId: "dropNull",
-      fix: (fixer: RuleTextEditor): RuleTextEdit => fixer.removeRange(removal),
+      fix: (fixer: RuleTextEditor): RuleTextEdit => fixer.removeRange([removal.start, removal.end]),
     });
   }
   const question = questionOffset(text, annotation);
