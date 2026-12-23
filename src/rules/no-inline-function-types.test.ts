@@ -48,6 +48,13 @@ testRule("no-inline-function-types", noInlineFunctionTypesRule, {
     { code: "type Handlers = Array<() => void>;", errors: [INLINE] },
     { code: "type Handlers = (() => void)[];", errors: [INLINE] },
 
+    // rejects type parameter constraints and defaults, and intersections
+    {
+      code: "function run<T extends () => void = () => void>(task: T): void {}",
+      errors: [INLINE, INLINE],
+    },
+    { code: "type Both = Listener & (() => void);", errors: [INLINE] },
+
     // rejects constructor types
     {
       code: "function build(ctor: new () => object): object { return new ctor(); }",

@@ -20,8 +20,8 @@ function isNamedByAlias(node: SignatureType): boolean {
  *
  * A signature with no name cannot be imported, documented, or pointed at, and
  * error messages print it in full. The one allowed place is a type alias whose
- * whole body is the signature, which is how it gets that name. Method and call
- * signatures in an interface are not function types and are untouched.
+ * whole body is the signature, which is how it gets that name. Method, call, and
+ * construct signatures in an interface are not function types and are untouched.
  */
 export const noInlineFunctionTypesRule: ExplicitRule = {
   meta: {

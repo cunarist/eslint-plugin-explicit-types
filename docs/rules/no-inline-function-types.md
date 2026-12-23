@@ -23,9 +23,9 @@ it a name with a type alias fixes all of that. This is the same idea as
   `type Listener = (event: Event) => void;`, since that is how it gets a name.
 - A signature nested inside such an alias, as a parameter or a return type, is
   still reported.
-- Method signatures and call signatures, `on(listener: Listener): void` and
-  `(value: number): string` in an interface, are not function types and are
-  untouched.
+- Method, call, and construct signatures in an interface,
+  `on(listener: Listener): void`, `(value: number): string`, and
+  `new (value: number): object`, are not function types and are untouched.
 - Function _values_ such as arrow functions are untouched. Only types are checked.
 - There is no autofix, since the right name depends on what the signature means.
 
@@ -56,5 +56,4 @@ class Button {
 ## When Not To Use It
 
 If your codebase passes many one-off callbacks whose signature is clearer inline
-than behind a name, or an API you do not own expects inline signatures in your
-declarations, turn this rule off for those files in your own config.
+than behind a name, turn this rule off for those files in your own config.

@@ -19,7 +19,7 @@ individually nameable and disableable.
 | `no-index-signatures`      | mem | No `{ [k: string]: … }` — use concrete fields or a `Map`                      |
 | `no-inline-object-types`   | new | No unnamed object shape in a type position                                    |
 | `no-tuple-types`           | new | No `[A, B]` tuple type; use an interface with named fields                    |
-| `no-inline-function-types` | new | No inline `(a: A) => B` or `new () => T`; name it with a type alias (v0.11.0) |
+| `no-inline-function-types` | new | No inline `(a: A) => B` or `new () => T`, name it with a type alias (v0.11.0) |
 | `no-conditional-types`     | new | No `T extends U ? A : B`, no `infer`                                          |
 | `require-return-type`      | new | Named functions declare their return type                                     |
 | `no-type-assertion`        | std | No `x as T` / `<T>x`; `as const` is allowed                                   |
