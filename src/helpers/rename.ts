@@ -10,7 +10,7 @@ import { declarationOf, isFilePrivate, sameRange } from "./privacy.ts";
 import type { ExplicitSourceCode, ScopeVariable } from "./rule.ts";
 
 /** Declarations that name a type, which `pascal-case-types` wants PascalCase. */
-const TYPE_DECLARATION_TYPES: ReadonlySet<string> = new Set([
+const TYPE_DECLARATION_TYPES: Set<string> = new Set<string>([
   "ClassDeclaration",
   "TSEnumDeclaration",
   "TSInterfaceDeclaration",

@@ -4,7 +4,7 @@ import type { TSESTree } from "@typescript-eslint/types";
 import { docsUrl, type ExplicitRule } from "#helpers";
 
 /** Method kinds TypeScript forbids a return type on. */
-const UNANNOTATABLE_METHOD_KINDS: ReadonlySet<string> = new Set(["constructor", "set"]);
+const UNANNOTATABLE_METHOD_KINDS: Set<string> = new Set<string>(["constructor", "set"]);
 
 /** A function-like node that may carry a `returnType`. */
 type FunctionNode = TSESTree.FunctionLike;

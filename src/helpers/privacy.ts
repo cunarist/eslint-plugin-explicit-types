@@ -8,7 +8,7 @@ import type { TSESTree } from "@typescript-eslint/types";
 import type { ExplicitSourceCode, ScopeReference, ScopeVariable } from "./rule.ts";
 
 /** Patterns a declared name can sit in on the way up to its declaration. */
-const PATTERN_TYPES: ReadonlySet<string> = new Set([
+const PATTERN_TYPES: Set<string> = new Set<string>([
   "ArrayPattern",
   "AssignmentPattern",
   "ObjectPattern",
@@ -19,7 +19,7 @@ const PATTERN_TYPES: ReadonlySet<string> = new Set([
 ]);
 
 /** Declarations whose own name, `id`, a declared identifier can be. */
-const NAMED_DECLARATION_TYPES: ReadonlySet<string> = new Set([
+const NAMED_DECLARATION_TYPES: Set<string> = new Set<string>([
   "ClassDeclaration",
   "FunctionDeclaration",
   "TSDeclareFunction",
@@ -31,7 +31,7 @@ const NAMED_DECLARATION_TYPES: ReadonlySet<string> = new Set([
 ]);
 
 /** Statements that hand a declaration, or a reference, to other files. */
-const EXPORT_TYPES: ReadonlySet<string> = new Set([
+const EXPORT_TYPES: Set<string> = new Set<string>([
   "ExportDefaultDeclaration",
   "ExportNamedDeclaration",
   "ExportSpecifier",
@@ -39,7 +39,7 @@ const EXPORT_TYPES: ReadonlySet<string> = new Set([
 ]);
 
 /** Top-level statements that make a file a module rather than a global script. */
-const MODULE_STATEMENT_TYPES: ReadonlySet<string> = new Set([
+const MODULE_STATEMENT_TYPES: Set<string> = new Set<string>([
   "ExportAllDeclaration",
   "ExportDefaultDeclaration",
   "ExportNamedDeclaration",
@@ -48,7 +48,7 @@ const MODULE_STATEMENT_TYPES: ReadonlySet<string> = new Set([
 ]);
 
 /** Scopes whose names a script file shares with every other script. */
-const TOP_LEVEL_SCOPE_TYPES: ReadonlySet<string> = new Set(["global", "module"]);
+const TOP_LEVEL_SCOPE_TYPES: Set<string> = new Set<string>(["global", "module"]);
 
 /** Whether two nodes cover the same source text. */
 export function sameRange(left: TSESTree.Node, right: TSESTree.Node): boolean {

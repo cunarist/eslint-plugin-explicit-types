@@ -3,7 +3,7 @@ import { spanOf, testRule } from "#testing";
 import { noUtilityTypesRule } from "./no-utility-types.ts";
 
 /** Every built-in utility type the rule rejects. */
-const UTILITY_TYPE_NAMES: readonly string[] = [
+const UTILITY_TYPE_NAMES: string[] = [
   "Awaited",
   "Partial",
   "Required",

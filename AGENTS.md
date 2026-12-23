@@ -83,7 +83,8 @@ and follow it before reasoning or responding.
 - Rules this repo enforces on itself but does not publish live in
   `scripts/project-lint.ts`, a repo-local plugin named `project` loaded by
   `vite.config.ts`. Its custom rules are `no-disable-comments`,
-  `prefer-ascii`, `no-asset-imports`, and ports of hugoalh `recommended`
+  `prefer-ascii`, `no-asset-imports`, `restricted-types` (bans TS
+  `readonly`), and ports of hugoalh `recommended`
   rules (`no-nan`, `no-modifier-private`, ...), each in a flat
   `scripts/project-lint-*.ts` file. Deno's
   `camelcase` is Oxlint's built-in `id-match`, set in its `configs.project`.

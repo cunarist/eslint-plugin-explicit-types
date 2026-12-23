@@ -11,7 +11,7 @@ Oxlint plugin with `meta.name` `"project"`, loaded through `jsPlugins` in
   offs (each with a one-line why), and option tweaks; never a rule a
   category already turns on. See [[lint-config]].
 - **Custom rules**, enabled as `project/<rule>`: here
-  `no-disable-comments`, `prefer-ascii`, `no-asset-imports`
+  `no-disable-comments`, `prefer-ascii`, `no-asset-imports`, `restricted-types`
   ([[ts-only-files-and-imports]]), and the hugoalh ports (`no-nan`,
   `no-modifier-private`, ...) copied from eslint-plugin-import-structure.
 

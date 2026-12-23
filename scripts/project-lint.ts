@@ -20,6 +20,7 @@ import {
   noDuplicateInterfacesRule,
   noDuplicateTypesRule,
   noModifierPrivateRule,
+  restrictedTypesRule,
 } from "./project-lint-hugoalh-types.ts";
 import {
   noDuplicateTypeofsRule,
@@ -55,6 +56,7 @@ const rules: DummyRuleMap = {
   "project/no-nan": "error",
   "project/no-unsafe-number": "error",
   "project/no-useless-continue": "error",
+  "project/restricted-types": "error",
 
   // Option tweaks. First, camelCase names: no `_` inside the name once
   // leading and trailing ones are trimmed, unless it has no lowercase ASCII
@@ -87,11 +89,11 @@ const rules: DummyRuleMap = {
   "typescript/no-unsafe-enum-comparison": "off",
 
   // Off, collides with this repo's or the published plugin's conventions.
-  // Collides with explicit-types' written-out types and mutable AST nodes.
+  // `restricted-types` bans `readonly`, which this would ask for.
   "typescript/prefer-readonly-parameter-types": "off",
   // Collides with plain TypeScript classes: no `public` noise.
   "typescript/explicit-member-accessibility": "off",
-  // Collides with mutable private state the code writes on purpose.
+  // `restricted-types` bans `readonly`, which this would ask for.
   "typescript/prefer-readonly": "off",
   // Off, methods passed as callbacks, such as DOM and Lit handlers, stay plain methods instead of arrow fields.
   "typescript/unbound-method": "off",
@@ -211,6 +213,7 @@ const plugin = {
     "no-nan": noNanRule,
     "no-unsafe-number": noUnsafeNumberRule,
     "no-useless-continue": noUselessContinueRule,
+    "restricted-types": restrictedTypesRule,
   },
   configs: { project: { rules } },
 };
