@@ -29,11 +29,11 @@ const UTILITY_TYPE_NAMES: Set<string> = new Set<string>([
   "Uncapitalize",
 ]);
 
+/** The change an intrinsic string type makes to a literal. */
+type StringTransform = (value: string) => string;
+
 /** The intrinsic string types, each with the change it makes to a literal. */
-const STRING_INTRINSICS: Map<string, (value: string) => string> = new Map<
-  string,
-  (value: string) => string
->([
+const STRING_INTRINSICS: Map<string, StringTransform> = new Map<string, StringTransform>([
   ["Uppercase", (value: string): string => value.toUpperCase()],
   ["Lowercase", (value: string): string => value.toLowerCase()],
   ["Capitalize", (value: string): string => value.charAt(0).toUpperCase() + value.slice(1)],

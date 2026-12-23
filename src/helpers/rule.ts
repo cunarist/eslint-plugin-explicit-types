@@ -35,13 +35,16 @@ export interface ScopeVariable {
   references: ScopeReference[];
 }
 
+/** The variables a node declares, from the host's scope analysis. */
+type DeclaredVariablesGetter = (node: TSESTree.Node) => ScopeVariable[];
+
 /**
  * The source code both hosts hand a TypeScript rule: its text, plus the scope
  * lookup ESLint and Oxlint each implement on it.
  */
 export interface ExplicitSourceCode extends TextSourceCode {
   scopeManager: ScopeManager | null;
-  getDeclaredVariables: (node: TSESTree.Node) => ScopeVariable[];
+  getDeclaredVariables: DeclaredVariablesGetter;
 }
 
 /**

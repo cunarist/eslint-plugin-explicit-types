@@ -32,6 +32,7 @@ const CONCRETE: string[] = [
   "no-index-signatures",
   "no-inline-object-types",
   "no-tuple-types",
+  "no-inline-function-types",
   "no-inline-string-literal-types",
   "no-conditional-types",
   "require-return-type",
