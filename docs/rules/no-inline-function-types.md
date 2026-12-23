@@ -8,16 +8,16 @@
 
 ## Rule Details
 
-A function type such as `(event: Event) => void` or a constructor type such as
-`new () => Error` is reported wherever it is written inline in a type position,
-including parameters, return types, variable and field annotations, interface
-members, generic arguments, unions, and inside other types.
-
 A signature written inline has no name. It cannot be imported, documented, or
 pointed at, and every error message that mentions it prints it in full. Giving
 it a name with a type alias fixes all of that. This is the same idea as
 [`no-inline-object-types`](no-inline-object-types.md) and
 [`no-tuple-types`](no-tuple-types.md).
+
+A function type such as `(event: Event) => void` or a constructor type such as
+`new () => Error` is reported wherever it is written inline in a type position,
+including parameters, return types, variable and field annotations, interface
+members, generic arguments, unions, and inside other types.
 
 - The one allowed place is a type alias whose whole body is the signature,
   `type Listener = (event: Event) => void;`, since that is how it gets a name.
