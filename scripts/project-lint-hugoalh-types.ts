@@ -2,7 +2,7 @@
  * The `project` plugin's ports of `@hugoalh/deno-lint-rules` 0.8.3
  * `recommended` rules about types and classes, which the old Deno config
  * loaded and Oxlint has no built-in for: `no-duplicate-interfaces`,
- * `no-duplicate-types`, and `no-modifier-private`. Each keeps its original
+ * `no-duplicate-types`, `no-modifier-private`, and `restricted-types`. Each keeps its original
  * name and behavior.
  *
  * @module
@@ -13,16 +13,10 @@ import type { TSESTree } from "@typescript-eslint/types";
 import type { ProjectRule } from "./project-lint-types.ts";
 
 /** Node keys that say where a node is, not what it is, in ESLint and Oxlint. */
-const POSITION_KEYS: ReadonlySet<string> = new Set<string>([
-  "parent",
-  "range",
-  "loc",
-  "start",
-  "end",
-]);
+const POSITION_KEYS: Set<string> = new Set<string>(["parent", "range", "loc", "start", "end"]);
 
 /** Node types whose member lists mean the same in any order. */
-const UNORDERED_TYPES: ReadonlySet<string> = new Set<string>([
+const UNORDERED_TYPES: Set<string> = new Set<string>([
   "TSInterfaceBody",
   "TSTypeLiteral",
   "TSUnionType",
@@ -192,6 +186,44 @@ export const noModifierPrivateRule: ProjectRule = {
       TSAbstractMethodDefinition: check,
       TSAbstractPropertyDefinition: check,
       TSParameterProperty: check,
+    };
+  },
+};
+
+/** A node that may carry a `readonly` modifier. */
+type ReadonlyCarrier =
+  | TSESTree.PropertyDefinition
+  | TSESTree.TSIndexSignature
+  | TSESTree.TSParameterProperty
+  | TSESTree.TSPropertySignature;
+
+/**
+ * `restricted-types` - the TypeScript `readonly` modifier and type operator
+ * are banned. Copied from memona-home's rule of the same name.
+ */
+export const restrictedTypesRule: ProjectRule = {
+  meta: {
+    type: "suggestion",
+    docs: { description: "Disallow the readonly keyword" },
+    schema: [],
+    messages: { readonly: "Do not use the readonly keyword." },
+  },
+  create(context) {
+    function checkModifier(node: ReadonlyCarrier): void {
+      if (node.readonly) {
+        context.report({ node, messageId: "readonly" });
+      }
+    }
+    return {
+      PropertyDefinition: checkModifier,
+      TSIndexSignature: checkModifier,
+      TSParameterProperty: checkModifier,
+      TSPropertySignature: checkModifier,
+      TSTypeOperator(node: TSESTree.TSTypeOperator): void {
+        if (node.operator === "readonly") {
+          context.report({ node, messageId: "readonly" });
+        }
+      },
     };
   },
 };

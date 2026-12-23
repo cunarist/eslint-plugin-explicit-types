@@ -4,7 +4,7 @@ import type { TSESTree } from "@typescript-eslint/types";
 import { docsUrl, type ExplicitRule, typeNameTail } from "#helpers";
 
 /** The 22 built-in TypeScript utility types this rule rejects. */
-const UTILITY_TYPE_NAMES: ReadonlySet<string> = new Set([
+const UTILITY_TYPE_NAMES: Set<string> = new Set<string>([
   "Awaited",
   "Partial",
   "Required",
@@ -30,7 +30,10 @@ const UTILITY_TYPE_NAMES: ReadonlySet<string> = new Set([
 ]);
 
 /** The intrinsic string types, each with the change it makes to a literal. */
-const STRING_INTRINSICS: ReadonlyMap<string, (value: string) => string> = new Map([
+const STRING_INTRINSICS: Map<string, (value: string) => string> = new Map<
+  string,
+  (value: string) => string
+>([
   ["Uppercase", (value: string): string => value.toUpperCase()],
   ["Lowercase", (value: string): string => value.toLowerCase()],
   ["Capitalize", (value: string): string => value.charAt(0).toUpperCase() + value.slice(1)],
@@ -38,7 +41,7 @@ const STRING_INTRINSICS: ReadonlyMap<string, (value: string) => string> = new Ma
 ]);
 
 /** Parents that bind tighter than `readonly`, so the operator needs parentheses. */
-const TIGHTER_THAN_READONLY: ReadonlySet<string> = new Set([
+const TIGHTER_THAN_READONLY: Set<string> = new Set<string>([
   "TSArrayType",
   "TSIndexedAccessType",
   "TSTypeOperator",
