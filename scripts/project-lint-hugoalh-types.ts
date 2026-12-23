@@ -209,7 +209,7 @@ const READONLY_TYPE_NAMES = new Set<string>(["ReadonlyArray", "ReadonlyMap", "Re
 export const restrictedTypesRule: ProjectRule = {
   meta: {
     type: "suggestion",
-    docs: { description: "Disallow the readonly keyword" },
+    docs: { description: "Disallow the readonly keyword and readonly collection types" },
     schema: [],
     messages: {
       readonly: "Do not use the readonly keyword.",
