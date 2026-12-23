@@ -83,12 +83,15 @@ function missingReport(source: string, frame: FunctionFrame): ViolationReport<TS
   };
 }
 
+/** Called on leaving a function, to pop its frame. */
+type LeaveFunction = () => void;
+
 /**
  * The visitors that keep `frames` in step with the function being walked:
  * push a frame on entering one, mark it on a `return` with a value, and call
  * `leave` on the way out, which pops it.
  */
-function frameVisitors(frames: FunctionFrame[], leave: () => void): RuleVisitor {
+function frameVisitors(frames: FunctionFrame[], leave: LeaveFunction): RuleVisitor {
   function enter(node: FunctionNode, always: boolean): void {
     const missing = (always || isNamed(node)) && !node.returnType;
     frames.push({ node, missing, returnsValue: false });

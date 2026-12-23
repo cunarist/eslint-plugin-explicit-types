@@ -42,7 +42,7 @@ Examples of **correct** code for this rule:
 ```ts
 interface Counter {
   value: number;
-  increment: () => void;
+  increment(): void;
 }
 
 function useCounter(): Counter {

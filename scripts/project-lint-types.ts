@@ -9,13 +9,19 @@ import type { TSESTree } from "@typescript-eslint/types";
 
 import type { ExplicitRuleTypes, ExplicitSourceCode } from "#helpers";
 
+/** The comments in a file, in source order. */
+type CommentsGetter = () => TSESTree.Comment[];
+
+/** The line and column of an index into the source text. */
+type LocFromIndex = (index: number) => Position;
+
 /**
  * The published rules' source code, plus the comment list and the index to
  * position lookup both hosts provide.
  */
 export interface ProjectSourceCode extends ExplicitSourceCode {
-  getAllComments: () => TSESTree.Comment[];
-  getLocFromIndex: (index: number) => Position;
+  getAllComments: CommentsGetter;
+  getLocFromIndex: LocFromIndex;
 }
 
 /** The published rules' type parameters, with comments readable. */

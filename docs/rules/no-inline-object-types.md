@@ -62,8 +62,8 @@ Examples of **correct** code for this rule:
 
 ```ts
 interface CellWriter {
-  openNode: (type: NodeType) => void;
-  closeNode: () => void;
+  openNode(type: NodeType): void;
+  closeNode(): void;
 }
 
 function parseCell(state: CellWriter, node: MarkdownNode): void {}
