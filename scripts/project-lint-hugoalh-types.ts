@@ -2,8 +2,9 @@
  * The `project` plugin's ports of `@hugoalh/deno-lint-rules` 0.8.3
  * `recommended` rules about types and classes, which the old Deno config
  * loaded and Oxlint has no built-in for: `no-duplicate-interfaces`,
- * `no-duplicate-types`, `no-modifier-private`, and `restricted-types`. Each keeps its original
- * name and behavior.
+ * `no-duplicate-types`, and `no-modifier-private`. Each keeps its original
+ * name and behavior. `restricted-types` is the repo's own, copied from
+ * memona-home.
  *
  * @module
  */

@@ -45,7 +45,8 @@ rule; it only wires these pieces together.
   `typescript/no-explicit-any`, and every `no-unsafe-*`. `unknown` is
   allowed: untrusted data is `unknown` plus a type guard.
 - **Project rules:** `project/no-disable-comments`, `project/prefer-ascii`,
-  `project/no-asset-imports`, and the hugoalh ports `no-duplicate-typeofs`,
+  `project/no-asset-imports`, `project/restricted-types` (bans TS `readonly`),
+  and the hugoalh ports `no-duplicate-typeofs`,
   `no-empty-yield`, `no-nan`, `no-unsafe-number`, `no-useless-continue`,
   `no-duplicate-interfaces`, `no-duplicate-types`, and `no-modifier-private`. hugoalh's `no-duplicate-awaits`/`-voids` are covered
   by `unicorn/no-unnecessary-await` and
