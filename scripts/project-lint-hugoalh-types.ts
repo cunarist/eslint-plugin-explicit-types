@@ -198,16 +198,23 @@ type ReadonlyCarrier =
   | TSESTree.TSParameterProperty
   | TSESTree.TSPropertySignature;
 
+/** The built-in readonly collection types, banned like the keyword. */
+const READONLY_TYPE_NAMES = new Set<string>(["ReadonlyArray", "ReadonlyMap", "ReadonlySet"]);
+
 /**
- * `restricted-types` - the TypeScript `readonly` modifier and type operator
- * are banned. Copied from memona-home's rule of the same name.
+ * `restricted-types` - the TypeScript `readonly` modifier and type operator,
+ * and the `ReadonlyArray`, `ReadonlyMap` and `ReadonlySet` types, are banned.
+ * Copied from memona-home's rule of the same name.
  */
 export const restrictedTypesRule: ProjectRule = {
   meta: {
     type: "suggestion",
-    docs: { description: "Disallow the readonly keyword" },
+    docs: { description: "Disallow the readonly keyword and readonly collection types" },
     schema: [],
-    messages: { readonly: "Do not use the readonly keyword." },
+    messages: {
+      readonly: "Do not use the readonly keyword.",
+      readonlyType: "Do not use {{ name }}, use the mutable type.",
+    },
   },
   create(context) {
     function checkModifier(node: ReadonlyCarrier): void {
@@ -223,6 +230,15 @@ export const restrictedTypesRule: ProjectRule = {
       TSTypeOperator(node: TSESTree.TSTypeOperator): void {
         if (node.operator === "readonly") {
           context.report({ node, messageId: "readonly" });
+        }
+      },
+      TSTypeReference(node: TSESTree.TSTypeReference): void {
+        if (node.typeName.type === "Identifier" && READONLY_TYPE_NAMES.has(node.typeName.name)) {
+          context.report({
+            node,
+            messageId: "readonlyType",
+            data: { name: node.typeName.name },
+          });
         }
       },
     };
