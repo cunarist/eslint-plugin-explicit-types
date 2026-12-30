@@ -33,6 +33,7 @@ const CONCRETE: string[] = [
   "no-inline-object-types",
   "no-tuple-types",
   "no-inline-function-types",
+  "no-inline-indexed-access-types",
   "no-inline-string-literal-types",
   "no-conditional-types",
   "require-return-type",
@@ -89,7 +90,7 @@ const basePlugin: Plugin = {
     // only `.ts` imports. A release bumps both; `tests/package-meta.test.ts`
     // fails if they drift apart.
     name: "eslint-plugin-explicit-types",
-    version: "0.11.0",
+    version: "0.12.0",
     namespace: NAMESPACE,
   },
   rules: Object.fromEntries(rules),

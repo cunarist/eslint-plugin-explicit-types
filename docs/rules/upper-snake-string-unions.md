@@ -75,7 +75,7 @@ interface Ended {
 function open(mode: "READ_ONLY"): void {}
 
 // A key of a map someone else wrote is not a token of yours.
-declare const element: HTMLElementTagNameMap["te-chart"];
+type ChartElement = HTMLElementTagNameMap["te-chart"];
 ```
 
 ## When Not To Use It
