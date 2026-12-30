@@ -20,6 +20,10 @@ testRule("no-inline-indexed-access-types", noInlineIndexedAccessTypesRule, {
     'type Modes = Set<Settings["mode"]>;',
     'type Modes = Settings["mode"][];',
 
+    // allows it in a mapped or conditional alias body
+    'type Flags = { [K in Settings["mode"]]: boolean };',
+    'type Pick<T> = T extends Settings["mode"] ? Settings["theme"] : null;',
+
     // ignores array types, tuples and other type references
     "declare const items: Item[];",
     "declare const items: Array<Item>;",
@@ -56,6 +60,16 @@ testRule("no-inline-indexed-access-types", noInlineIndexedAccessTypesRule, {
     { code: 'function f<T extends Settings["mode"]>(mode: T): void {}', errors: [INLINE] },
     { code: 'type Box<T extends Settings["mode"]> = Set<T>;', errors: [INLINE] },
 
+    // rejects type parameters inside an alias body, which the alias does not name
+    { code: 'type Read = <T extends Settings["mode"]>(mode: T) => void;', errors: [INLINE] },
+    { code: 'type Props = { read<T = Settings["mode"]>(mode: T): void };', errors: [INLINE] },
+
+    // rejects accessor fields, assertions, satisfies and type predicates
+    { code: 'class A { accessor mode: Settings["mode"] = "DARK"; }', errors: [INLINE] },
+    { code: 'const mode = value as Settings["mode"];', errors: [INLINE] },
+    { code: 'const mode = value satisfies Settings["mode"];', errors: [INLINE] },
+    { code: 'function f(value: string): value is Settings["mode"] {}', errors: [INLINE] },
+
     // rejects annotations inside an alias body, which the alias does not name
     { code: 'type Read = (mode: Settings["mode"]) => void;', errors: [INLINE] },
     { code: 'type Props = { mode: Settings["mode"] };', errors: [INLINE] },
@@ -72,5 +86,7 @@ testRule("no-inline-indexed-access-types", noInlineIndexedAccessTypesRule, {
       errors: [{ ...INLINE, ...spanOf(chain, 'HTMLElementTagNameMap["te-chart"]["variant"]') }],
     },
     { code: 'declare const item: Items[Keys["first"]];', errors: [INLINE] },
+    { code: 'declare const item: Items[Keys["first"] | "second"];', errors: [INLINE] },
+    { code: 'declare const mode: Box<Settings["mode"]>["value"];', errors: [INLINE] },
   ],
 });

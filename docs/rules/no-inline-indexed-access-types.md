@@ -21,9 +21,11 @@ path. `ChartVariant` says it once.
 - Every position is checked, parameters, return types, variables, interface and
   class members, type arguments, `extends` clauses and generic constraints.
 - An alias may hold the access at any depth of its body, as in
-  `type Anchor = Popup["anchor"] | null`. A member or parameter annotation
-  inside the alias is still reported, since the alias does not name it.
-- A chain such as `A["b"]["c"]` is reported once, as a whole.
+  `type Anchor = Popup["anchor"] | null`. A member annotation, a parameter
+  annotation or a type parameter inside the alias is still reported, since the
+  alias does not name it.
+- An access inside another, such as `A["b"]["c"]` or `A[B["c"]]`, is reported
+  once, as a whole.
 - Aliases stay allowed because indexed access is the only way to name a member
   of a type someone else wrote. If the owner exports a name for it, import that
   name instead.

@@ -2,20 +2,25 @@ import type { TSESTree } from "@typescript-eslint/types";
 
 import { docsUrl, type ExplicitRule } from "#helpers";
 
-/** Whether the node is written in the body of a type alias, which gives it its name. */
-function isInAliasBody(node: TSESTree.TSIndexedAccessType): boolean {
-  let child: TSESTree.Node = node;
+/**
+ * Whether the access has no name yet. The body of a type alias names it, and
+ * so does naming an access around it, as in `A["b"]["c"]` or `A[B["c"]]`.
+ */
+function isUnnamed(node: TSESTree.TSIndexedAccessType): boolean {
   let parent: TSESTree.Node | null = node.parent;
-  // An annotation inside an alias, such as a member or a parameter, is a
-  // position of its own that the alias does not name.
-  while (parent !== null && parent.type !== "TSTypeAnnotation") {
-    if (parent.type === "TSTypeAliasDeclaration") {
-      return parent.typeAnnotation === child;
+  // An annotation or a type parameter inside an alias is a position of its own,
+  // which the alias does not name.
+  while (
+    parent !== null &&
+    parent.type !== "TSTypeAnnotation" &&
+    parent.type !== "TSTypeParameterDeclaration"
+  ) {
+    if (parent.type === "TSTypeAliasDeclaration" || parent.type === "TSIndexedAccessType") {
+      return false;
     }
-    child = parent;
     parent = parent.parent ?? null;
   }
-  return false;
+  return true;
 }
 
 /**
@@ -42,12 +47,9 @@ export const noInlineIndexedAccessTypesRule: ExplicitRule = {
   create(context) {
     return {
       TSIndexedAccessType(node: TSESTree.TSIndexedAccessType): void {
-        // In a chain, `A["b"]["c"]`, one alias names the whole, so only the
-        // outermost access is reported.
-        if (node.parent.type === "TSIndexedAccessType" || isInAliasBody(node)) {
-          return;
+        if (isUnnamed(node)) {
+          context.report({ node, messageId: "inlineIndexedAccessType" });
         }
-        context.report({ node, messageId: "inlineIndexedAccessType" });
       },
     };
   },

@@ -45,9 +45,9 @@ declare const status: Status;
 declare const selection: OtherStatus | Status;
 declare const result: Promise<Status>;
 
-// One key of a map someone else wrote stays inline.
-declare const mode: Settings["mode"];
-declare const element: HTMLElementTagNameMap["te-chart"];
+// A key of a map someone else wrote needs no alias of its own.
+type Mode = Settings["mode"];
+type ChartElement = HTMLElementTagNameMap["te-chart"];
 ```
 
 ## When Not To Use It
