@@ -12,6 +12,7 @@ const PUBLISHED_RULES: string[] = [
   "no-enum",
   "no-index-signatures",
   "no-inline-function-types",
+  "no-inline-indexed-access-types",
   "no-inline-object-types",
   "no-inline-string-literal-types",
   "no-keyof",

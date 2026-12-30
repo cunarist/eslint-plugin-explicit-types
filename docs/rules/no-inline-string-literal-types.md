@@ -17,7 +17,9 @@ annotation. This rule concerns quoted string literals in annotations only.
 - One literal as the whole index of an indexed access type is allowed, as in
   `HTMLElementTagNameMap["te-chart"]`. That key names a member of a map someone
   else wrote, not a value set of your own. A union of keys such as
-  `Settings["mode" | "theme"]` is still reported.
+  `Settings["mode" | "theme"]` is still reported. Writing the access inline at all
+  is the concern of
+  [`no-inline-indexed-access-types`](no-inline-indexed-access-types.md).
 - Named aliases can define quoted literal types and use quoted indexed access
   keys.
 - Function types nested inside aliases still have parameter and return

@@ -101,6 +101,7 @@ Each config turns its rules on as `"error"`. Mix them freely.
 | [no-enum](docs/rules/no-enum.md)                                               | Disallow `enum` declarations                                              | 🔤 | 🔧 | 💡 |
 | [no-index-signatures](docs/rules/no-index-signatures.md)                       | Disallow index signatures                                                 | 🧱 |    |    |
 | [no-inline-function-types](docs/rules/no-inline-function-types.md)             | Disallow function and constructor types written inline instead of named   | 🧱 |    |    |
+| [no-inline-indexed-access-types](docs/rules/no-inline-indexed-access-types.md) | Disallow indexed access types written inline instead of named             | 🧱 |    |    |
 | [no-inline-object-types](docs/rules/no-inline-object-types.md)                 | Disallow inline object type literals                                      | 🧱 |    | 💡 |
 | [no-inline-string-literal-types](docs/rules/no-inline-string-literal-types.md) | Disallow quoted string literals in type annotations                       | 🧱 |    |    |
 | [no-keyof](docs/rules/no-keyof.md)                                             | Disallow the `keyof` type operator                                        | 🧱 |    |    |
